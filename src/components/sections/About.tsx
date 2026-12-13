@@ -8,7 +8,10 @@ import { LUXURY_EASE } from "@/lib/motion";
 
 export default function About() {
   return (
-    <section id="about" className="bg-ink px-6 py-28 md:px-[150px] md:py-40">
+    <section
+      id="about"
+      className="scroll-mt-[88px] bg-ink px-6 py-28 md:px-[150px] md:py-40"
+    >
       <div className="mx-auto grid max-w-[1500px] items-center gap-16 md:grid-cols-2 md:gap-24">
         <motion.div
           initial={{ clipPath: "inset(0 0 100% 0)" }}

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { nav, siteConfig } from "@/lib/data";
@@ -11,10 +11,13 @@ import { LUXURY_EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import MobileMenu from "./MobileMenu";
 
+const SECTION_IDS = ["about", "amenities", "gallery", "location"] as const;
+
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -25,7 +28,45 @@ export default function Navbar() {
 
   useEffect(() => {
     setOpen(false);
+    if (pathname !== "/") {
+      setActiveSection(null);
+      return;
+    }
+
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null,
+    );
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-35% 0px -45% 0px", threshold: [0.1, 0.3, 0.6] },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, [pathname]);
+
+  function handleNavClick(e: MouseEvent<HTMLAnchorElement>, href: string) {
+    if (pathname === "/" && href.startsWith("/#")) {
+      const targetId = href.slice(2);
+      const target = document.getElementById(targetId);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        setActiveSection(targetId);
+        window.history.replaceState(null, "", `/#${targetId}`);
+      }
+    }
+  }
 
   return (
     <motion.header
@@ -60,11 +101,19 @@ export default function Navbar() {
           className="hidden items-center gap-1 border border-white/10 bg-ink/55 px-2 py-1.5 backdrop-blur-md md:flex"
         >
           {nav.map((item) => {
-            const active = pathname === item.href;
+            const sectionId = item.href.startsWith("/#")
+              ? item.href.slice(2)
+              : null;
+            const active =
+              pathname === "/"
+                ? activeSection === sectionId
+                : pathname === item.href;
+
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={(e) => handleNavClick(e, item.href)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "group relative px-4 py-2 text-[11px] font-medium uppercase tracking-[0.28em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold",
@@ -133,7 +182,13 @@ export default function Navbar() {
         </button>
       </div>
 
-      <MobileMenu open={open} pathname={pathname} onClose={() => setOpen(false)} />
+      <MobileMenu
+        open={open}
+        pathname={pathname}
+        activeSection={activeSection}
+        onNavigate={handleNavClick}
+        onClose={() => setOpen(false)}
+      />
     </motion.header>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { nav, siteConfig } from "@/lib/data";
 import { LUXURY_EASE } from "@/lib/motion";
@@ -10,12 +10,16 @@ import { cn } from "@/lib/utils";
 interface MobileMenuProps {
   open: boolean;
   pathname: string;
+  activeSection: string | null;
+  onNavigate: (e: MouseEvent<HTMLAnchorElement>, href: string) => void;
   onClose: () => void;
 }
 
 export default function MobileMenu({
   open,
   pathname,
+  activeSection,
+  onNavigate,
   onClose,
 }: MobileMenuProps) {
   useEffect(() => {
@@ -44,13 +48,23 @@ export default function MobileMenu({
         >
           <div className="px-6 pb-8 pt-2">
             {links.map((item) => {
-              const active = pathname === item.href;
+              const sectionId = item.href.startsWith("/#")
+                ? item.href.slice(2)
+                : null;
+              const active =
+                pathname === "/" && sectionId
+                  ? activeSection === sectionId
+                  : pathname === item.href;
+
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  onClick={onClose}
+                  onClick={(e) => {
+                    onNavigate(e, item.href);
+                    onClose();
+                  }}
                   className={cn(
                     "flex items-center justify-between border-b border-white/10 py-4 text-xs uppercase tracking-[0.3em] transition-all",
                     active

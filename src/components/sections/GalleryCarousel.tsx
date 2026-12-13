@@ -28,6 +28,7 @@ export default function GalleryCarousel() {
 
   return (
     <section
+      id="gallery"
       aria-roledescription="carousel"
       aria-label="Hotel photography gallery"
       tabIndex={0}
@@ -35,7 +36,7 @@ export default function GalleryCarousel() {
         if (e.key === "ArrowLeft") go(-1);
         if (e.key === "ArrowRight") go(1);
       }}
-      className="overflow-hidden bg-[#0e0e0e] py-28 focus-visible:outline-none"
+      className="scroll-mt-[88px] overflow-hidden bg-[#0e0e0e] py-28 focus-visible:outline-none"
     >
       <div className="mb-16 px-6 text-center">
         <SectionLabel>Gallery</SectionLabel>

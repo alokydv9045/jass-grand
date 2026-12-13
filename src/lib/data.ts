@@ -82,10 +82,10 @@ export const siteConfig = {
 } as const;
 
 export const nav: NavItem[] = [
-  { label: "About", href: "/about" },
-  { label: "Amenities", href: "/amenities" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Location", href: "/location" },
+  { label: "About", href: "/#about" },
+  { label: "Amenities", href: "/#amenities" },
+  { label: "Gallery", href: "/#gallery" },
+  { label: "Location", href: "/#location" },
 ];
 
 export const heroSlides: HeroSlide[] = [

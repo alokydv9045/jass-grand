@@ -32,7 +32,10 @@ const ICON_MAP: Record<AmenityIconKey, LucideIcon> = {
 
 export default function Amenities() {
   return (
-    <section className="bg-ink-2 px-6 py-28 md:px-[150px] md:py-40">
+    <section
+      id="amenities"
+      className="scroll-mt-[88px] bg-ink-2 px-6 py-28 md:px-[150px] md:py-40"
+    >
       <div className="mx-auto max-w-[1500px]">
         <Reveal>
           <SectionLabel>Amenities</SectionLabel>

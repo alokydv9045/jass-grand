@@ -6,7 +6,10 @@ import { siteConfig } from "@/lib/data";
 
 export default function LocationCard() {
   return (
-    <section className="bg-ink px-6 py-28 md:px-[130px] md:py-40">
+    <section
+      id="location"
+      className="scroll-mt-[88px] bg-ink px-6 py-28 md:px-[130px] md:py-40"
+    >
       <div className="mx-auto max-w-[1500px]">
         <Reveal>
           <h2 className="display text-[clamp(2.5rem,6vw,5.5rem)]">
