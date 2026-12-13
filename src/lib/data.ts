@@ -169,16 +169,8 @@ export const gallery: GalleryItem[] = [
     category: "Front",
     aspect: "portrait",
   },
-  {
-    id: "front-6433",
-    src: "/front/IMG_6433.JPG",
-    alt: "Front courtyard and hotel entrance approach",
-    title: "Front Courtyard",
-    category: "Front",
-    aspect: "portrait",
-  },
 
-  // Reception (7 images)
+  // Reception (4 images)
   {
     id: "reception-6440",
     src: "/reception/IMG_6440.JPG",
@@ -192,14 +184,6 @@ export const gallery: GalleryItem[] = [
     src: "/reception/IMG_6449.JPG",
     alt: "Wide view of the marble reception hall",
     title: "The Grand Lobby",
-    category: "Reception",
-    aspect: "landscape",
-  },
-  {
-    id: "reception-6450",
-    src: "/reception/IMG_6450.JPG",
-    alt: "Reception seating lounge and warm architectural lighting",
-    title: "Lobby Lounge",
     category: "Reception",
     aspect: "landscape",
   },
@@ -219,37 +203,13 @@ export const gallery: GalleryItem[] = [
     category: "Reception",
     aspect: "portrait",
   },
-  {
-    id: "reception-6453",
-    src: "/reception/IMG_6453.JPG",
-    alt: "Marble flooring and warm cove-lit reception hall",
-    title: "Atrium Passage",
-    category: "Reception",
-    aspect: "portrait",
-  },
-  {
-    id: "reception-6456",
-    src: "/reception/IMG_6456.JPG",
-    alt: "Reception entry corridor and glass doors",
-    title: "Welcome Gallery",
-    category: "Reception",
-    aspect: "portrait",
-  },
 
-  // Rooms (10 images)
+  // Rooms (9 images)
   {
     id: "rooms-6458",
     src: "/rooms/IMG_6458.JPG",
     alt: "Deluxe King Room with geometric headboard wall and work desk",
     title: "Deluxe King Room",
-    category: "Rooms",
-    aspect: "landscape",
-  },
-  {
-    id: "rooms-6465",
-    src: "/rooms/IMG_6465.JPG",
-    alt: "Executive Suite with spacious king bed and warm lighting",
-    title: "Executive Suite",
     category: "Rooms",
     aspect: "landscape",
   },
@@ -320,12 +280,12 @@ export const gallery: GalleryItem[] = [
 ];
 
 export const featuredGallery: GalleryItem[] = [
-  gallery[0], // Grand Facade (/front/IMG_6431.JPG)
-  gallery[7], // The Grand Lobby (/reception/IMG_6449.JPG)
-  gallery[13], // Deluxe King Room (/rooms/IMG_6458.JPG)
-  gallery[8], // Lobby Lounge (/reception/IMG_6450.JPG)
-  gallery[14], // Executive Suite (/rooms/IMG_6465.JPG)
-  gallery[2], // Arrival Portico (/front/IMG_6434.JPG)
+  gallery[0],  // Grand Facade (/front/IMG_6431.JPG)
+  gallery[6],  // The Grand Lobby (/reception/IMG_6449.JPG)
+  gallery[9],  // Deluxe King Room (/rooms/IMG_6458.JPG)
+  gallery[7],  // Guest Foyer (/reception/IMG_6451.JPG)
+  gallery[10], // Suite Living Corner (/rooms/IMG_6466.JPG)
+  gallery[2],  // Arrival Portico (/front/IMG_6434.JPG)
 ];
 
 export const amenities: AmenityItem[] = [
@@ -402,10 +362,10 @@ export const rooms: RoomSuite[] = [
     occupancy: "2 Adults + 1 Child",
     bedType: "King Bed + Lounge",
     ratePerNight: "₹8,200",
-    image: "/rooms/IMG_6465.JPG",
+    image: "/rooms/IMG_6466.JPG",
     galleryImages: [
-      "/rooms/IMG_6465.JPG",
       "/rooms/IMG_6466.JPG",
+      "/rooms/IMG_6473.JPG",
       "/rooms/IMG_6461.JPG",
     ],
     highlights: ["Separate Living Alcove", "24/7 Butler Call", "Complimentary Breakfast", "City View"],
