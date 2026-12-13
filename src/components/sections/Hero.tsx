@@ -1,0 +1,155 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import { ArrowDown } from "lucide-react";
+import GoldButton from "@/components/ui/GoldButton";
+import { heroSlides } from "@/lib/data";
+import { heroLineReveal, LUXURY_EASE } from "@/lib/motion";
+import { padZero } from "@/lib/utils";
+
+export default function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
+  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-15%"]);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % heroSlides.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [paused]);
+
+  const currentSlide = heroSlides[index];
+
+  return (
+    <section
+      ref={sectionRef}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      aria-label="Hero showcase"
+      className="relative h-screen min-h-[720px] overflow-hidden bg-ink"
+    >
+      <motion.div style={{ y: bgY }} className="absolute inset-0">
+        <AnimatePresence mode="sync">
+          <motion.div
+            key={currentSlide.id}
+            className="absolute inset-0"
+            initial={{ opacity: 0, scale: 1.12 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.8, ease: "easeOut" }}
+          >
+            <Image
+              src={currentSlide.src}
+              alt={currentSlide.alt}
+              fill
+              priority={index === 0}
+              sizes="100vw"
+              className="object-cover"
+            />
+          </motion.div>
+        </AnimatePresence>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/25" />
+      </motion.div>
+
+      <motion.div
+        style={{ y: textY }}
+        className="relative z-10 mx-auto flex h-full max-w-[1500px] flex-col justify-center px-6 md:px-[150px]"
+      >
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2, duration: 1, ease: LUXURY_EASE }}
+          className="label mb-8 !tracking-[0.5em]"
+        >
+          Welcome to Jass Grand
+        </motion.p>
+
+        <h1 className="display text-[clamp(3rem,9vw,7.5rem)]">
+          <span className="block overflow-hidden">
+            <motion.span
+              custom={0}
+              variants={heroLineReveal}
+              initial="hidden"
+              animate="show"
+              className="block"
+            >
+              Experience
+            </motion.span>
+          </span>
+          <span className="block overflow-hidden text-gold">
+            <motion.span
+              custom={1}
+              variants={heroLineReveal}
+              initial="hidden"
+              animate="show"
+              className="block"
+            >
+              Timeless Luxury
+            </motion.span>
+          </span>
+        </h1>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.1, duration: 0.8, ease: LUXURY_EASE }}
+          className="mt-12 flex flex-wrap items-center gap-4"
+        >
+          <GoldButton href="#about">Discover More</GoldButton>
+          <GoldButton href="/rooms" variant="solid" icon>
+            Explore Suites
+          </GoldButton>
+        </motion.div>
+      </motion.div>
+
+      <div className="absolute inset-x-0 bottom-10 z-10 mx-auto flex max-w-[1500px] items-center justify-between px-6 text-[11px] uppercase tracking-[0.3em] md:px-[150px]">
+        <span className="hidden text-gold md:block">
+          {currentSlide.caption} · Exceptional Hospitality
+        </span>
+
+        <motion.a
+          href="#about"
+          aria-label="Scroll to About section"
+          animate={{ y: [0, 8, 0] }}
+          transition={{ repeat: Infinity, duration: 2 }}
+          className="p-2 text-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold"
+        >
+          <ArrowDown size={18} />
+        </motion.a>
+
+        <div className="flex items-center gap-4">
+          <div className="hidden items-center gap-1.5 sm:flex" role="tablist" aria-label="Hero slides">
+            {heroSlides.map((slide, slideIdx) => (
+              <button
+                key={slide.id}
+                type="button"
+                role="tab"
+                aria-selected={slideIdx === index}
+                aria-label={`Show slide ${slideIdx + 1}: ${slide.caption}`}
+                onClick={() => setIndex(slideIdx)}
+                className={`h-px transition-all duration-500 ${
+                  slideIdx === index ? "w-6 bg-gold" : "w-3 bg-white/30 hover:bg-gold/60"
+                }`}
+              />
+            ))}
+          </div>
+          <span className="text-gold">
+            {padZero(index + 1)} — {padZero(heroSlides.length)}
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+}
