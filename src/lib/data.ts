@@ -277,6 +277,14 @@ export const gallery: GalleryItem[] = [
     category: "Rooms",
     aspect: "portrait",
   },
+  {
+    id: "rooms-newroom",
+    src: "/rooms/newroom.jpeg",
+    alt: "Newly appointed luxury room at Hotel The Jass Grand",
+    title: "Rooms",
+    category: "Rooms",
+    aspect: "landscape",
+  },
 ];
 
 export const featuredGallery: GalleryItem[] = [
@@ -292,7 +300,7 @@ export const featuredGallery: GalleryItem[] = [
     id: "temp-hotelfront",
     src: "/temp/hotelfront.JPEG",
     alt: "Hotel The Jass Grand architectural front elevation",
-    title: "Hotel Facade",
+    title: "Hotel Front",
     category: "Front",
     aspect: "portrait",
   },
@@ -313,12 +321,12 @@ export const featuredGallery: GalleryItem[] = [
     aspect: "portrait",
   },
   {
-    id: "temp-5",
-    src: "/temp/5.JPEG",
-    alt: "Hotel The Jass Grand bespoke suite sanctuary",
-    title: "Executive Suite",
+    id: "temp-room-new",
+    src: "/rooms/newroom.jpeg",
+    alt: "Hotel The Jass Grand luxury room",
+    title: "Rooms",
     category: "Rooms",
-    aspect: "portrait",
+    aspect: "landscape",
   },
   {
     id: "temp-room",
@@ -388,7 +396,7 @@ export const rooms: RoomSuite[] = [
     image: "/rooms/IMG_6458.JPG",
     galleryImages: [
       "/rooms/IMG_6458.JPG",
-      "/rooms/IMG_6459.JPG",
+      "/rooms/newroom.jpeg",
       "/rooms/IMG_6463.JPG",
     ],
     highlights: ["Acoustic Window Glazing", "Rain Shower", "Work Desk", "Artisanal Tea Bar"],
