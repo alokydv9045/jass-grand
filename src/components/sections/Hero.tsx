@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import GoldButton from "@/components/ui/GoldButton";
 import { heroSlides } from "@/lib/data";
@@ -41,26 +41,37 @@ export default function Hero() {
       className="relative h-screen min-h-[720px] overflow-hidden bg-ink"
     >
       <motion.div style={{ y: bgY }} className="absolute inset-0">
-        <AnimatePresence mode="sync">
-          <motion.div
-            key={currentSlide.id}
-            className="absolute inset-0"
-            initial={{ opacity: 0, scale: 1.12 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.8, ease: "easeOut" }}
-          >
-            <Image
-              src={currentSlide.src}
-              alt={currentSlide.alt}
-              fill
-              priority={index === 0}
-              sizes="100vw"
-              className="object-cover"
-            />
-          </motion.div>
-        </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/25" />
+        {heroSlides.map((slide, slideIdx) => {
+          const active = slideIdx === index;
+          return (
+            <motion.div
+              key={slide.id}
+              aria-hidden={!active}
+              initial={false}
+              animate={{
+                opacity: active ? 1 : 0,
+                scale: active ? 1 : 1.07,
+              }}
+              transition={{
+                opacity: { duration: 2.0, ease: LUXURY_EASE },
+                scale: { duration: 7.0, ease: "easeOut" },
+              }}
+              style={{ zIndex: active ? 2 : 1 }}
+              className="pointer-events-none absolute inset-0 will-change-[opacity,transform]"
+            >
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                fill
+                priority={slideIdx <= 1}
+                loading="eager"
+                sizes="100vw"
+                className="object-cover"
+              />
+            </motion.div>
+          );
+        })}
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-black/85 via-black/55 to-black/25" />
       </motion.div>
 
       <motion.div

@@ -4,6 +4,7 @@ import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import Preloader from "@/components/layout/Preloader";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import { Toaster } from "sonner";
 import { siteConfig } from "@/lib/data";
@@ -53,6 +54,7 @@ export default function RootLayout({
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body className="bg-ink text-cream font-sans antialiased">
         <MotionConfig reducedMotion="user">
+          <Preloader />
           <SmoothScroll>
             <Navbar />
             <main id="main-content">{children}</main>
