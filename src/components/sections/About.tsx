@@ -28,8 +28,8 @@ export default function About() {
             className="absolute inset-0"
           >
             <Image
-              src="/reception/IMG_6440.JPG"
-              alt="Hotel The Jass Grand illuminated JG crest and reception"
+              src="/reception/receptionfront.JPG"
+              alt="Hotel The Jass Grand reception desk and hospitality concierge"
               fill
               priority
               loading="eager"

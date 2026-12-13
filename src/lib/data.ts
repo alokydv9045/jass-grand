@@ -173,8 +173,8 @@ export const gallery: GalleryItem[] = [
   // Reception (4 images)
   {
     id: "reception-6440",
-    src: "/reception/IMG_6440.JPG",
-    alt: "Illuminated JG crest and walnut fluted reception desk",
+    src: "/reception/receptionfront.JPG",
+    alt: "Hotel The Jass Grand reception desk and hospitality concierge",
     title: "Concierge & Reception",
     category: "Reception",
     aspect: "portrait",
@@ -330,8 +330,8 @@ export const featuredGallery: GalleryItem[] = [
   },
   {
     id: "temp-reception",
-    src: "/temp/reception.JPEG",
-    alt: "Hotel The Jass Grand reception and concierge hall",
+    src: "/reception/receptionfront.JPG",
+    alt: "Hotel The Jass Grand reception desk and hospitality concierge",
     title: "The Reception",
     category: "Reception",
     aspect: "portrait",
