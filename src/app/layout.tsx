@@ -4,6 +4,7 @@ import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import FloatingActions from "@/components/layout/FloatingActions";
 import Preloader from "@/components/layout/Preloader";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import { Toaster } from "sonner";
@@ -60,6 +61,7 @@ export default function RootLayout({
             <main id="main-content">{children}</main>
             <Footer />
           </SmoothScroll>
+          <FloatingActions />
           <Toaster
             theme="dark"
             toastOptions={{
