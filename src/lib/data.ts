@@ -319,6 +319,15 @@ export const gallery: GalleryItem[] = [
   },
 ];
 
+export const featuredGallery: GalleryItem[] = [
+  gallery[0], // Grand Facade (/front/IMG_6431.JPG)
+  gallery[7], // The Grand Lobby (/reception/IMG_6449.JPG)
+  gallery[13], // Deluxe King Room (/rooms/IMG_6458.JPG)
+  gallery[8], // Lobby Lounge (/reception/IMG_6450.JPG)
+  gallery[14], // Executive Suite (/rooms/IMG_6465.JPG)
+  gallery[2], // Arrival Portico (/front/IMG_6434.JPG)
+];
+
 export const amenities: AmenityItem[] = [
   {
     id: "wifi",

@@ -5,16 +5,16 @@ import Link from "next/link";
 import { useCallback, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { gallery } from "@/lib/data";
+import { featuredGallery } from "@/lib/data";
 import { LUXURY_EASE } from "@/lib/motion";
 import { padZero } from "@/lib/utils";
 import SectionLabel from "@/components/ui/SectionLabel";
 
 export default function GalleryCarousel() {
   const [index, setIndex] = useState(0);
-  const total = gallery.length;
+  const total = featuredGallery.length;
 
-  const at = (offset: number) => gallery[(index + offset + total) % total];
+  const at = (offset: number) => featuredGallery[(index + offset + total) % total];
   const go = useCallback(
     (delta: number) => setIndex((prev) => (prev + delta + total) % total),
     [total],
