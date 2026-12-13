@@ -38,7 +38,7 @@ export default function Hero() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-label="Hero showcase"
-      className="relative h-screen min-h-[720px] overflow-hidden bg-ink"
+      className="relative h-[100svh] min-h-[580px] overflow-hidden bg-ink sm:min-h-[680px] md:min-h-[720px]"
     >
       <motion.div style={{ y: bgY }} className="absolute inset-0">
         {heroSlides.map((slide, slideIdx) => {
@@ -76,18 +76,18 @@ export default function Hero() {
 
       <motion.div
         style={{ y: textY }}
-        className="relative z-10 mx-auto flex h-full max-w-[1500px] flex-col justify-center px-6 md:px-[150px]"
+        className="relative z-10 mx-auto flex h-full max-w-[1500px] flex-col justify-center px-5 sm:px-10 md:px-16 lg:px-24 xl:px-[150px]"
       >
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2, duration: 1, ease: LUXURY_EASE }}
-          className="label mb-8 !tracking-[0.5em]"
+          className="label mb-5 !text-[12px] !tracking-[0.35em] sm:mb-8 sm:!text-[11px] sm:!tracking-[0.5em]"
         >
           Welcome to Jass Grand
         </motion.p>
 
-        <h1 className="display text-[clamp(3rem,9vw,7.5rem)]">
+        <h1 className="display text-[clamp(2.85rem,11.5vw,7.5rem)] leading-[1.02]">
           <span className="block overflow-hidden">
             <motion.span
               custom={0}
@@ -116,16 +116,18 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.1, duration: 0.8, ease: LUXURY_EASE }}
-          className="mt-12 flex flex-wrap items-center gap-4"
+          className="mt-9 flex flex-col items-stretch gap-3 sm:mt-12 sm:flex-row sm:items-center sm:gap-4"
         >
-          <GoldButton href="#about">Discover More</GoldButton>
-          <GoldButton href="/rooms" variant="solid" icon>
+          <GoldButton href="#about" className="w-full sm:w-auto">
+            Discover More
+          </GoldButton>
+          <GoldButton href="/rooms" variant="solid" icon className="w-full sm:w-auto">
             Explore Suites
           </GoldButton>
         </motion.div>
       </motion.div>
 
-      <div className="absolute inset-x-0 bottom-10 z-10 mx-auto flex max-w-[1500px] items-center justify-between px-6 text-[11px] uppercase tracking-[0.3em] md:px-[150px]">
+      <div className="absolute inset-x-0 bottom-6 z-10 mx-auto flex max-w-[1500px] items-center justify-between px-5 text-[11px] uppercase tracking-[0.25em] sm:bottom-10 sm:px-10 sm:tracking-[0.3em] md:px-16 lg:px-24 xl:px-[150px]">
         <span className="hidden text-gold md:block">
           {currentSlide.caption} · Exceptional Hospitality
         </span>

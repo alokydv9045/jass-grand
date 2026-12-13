@@ -57,11 +57,11 @@ export default function GalleryPage() {
         subtitle="Architectural silhouettes, warm lighting, and curated interiors."
       />
 
-      <section className="bg-ink px-6 pt-14 md:px-[100px]">
+      <section className="bg-ink px-5 pt-10 sm:px-10 sm:pt-14 md:px-16 lg:px-[100px]">
         <div
           role="tablist"
           aria-label="Filter gallery by category"
-          className="mx-auto flex max-w-[1500px] flex-wrap gap-3 border-b border-white/10 pb-8"
+          className="mx-auto flex max-w-[1500px] flex-wrap gap-2.5 border-b border-white/10 pb-6 sm:gap-3 sm:pb-8"
         >
           {CATEGORIES.map((cat) => (
             <button
@@ -74,7 +74,7 @@ export default function GalleryPage() {
                 setActiveIndex(null);
               }}
               className={cn(
-                "border px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.28em] transition-colors",
+                "border px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] transition-colors sm:px-6 sm:py-3 sm:tracking-[0.28em]",
                 category === cat
                   ? "border-gold bg-gold text-ink"
                   : "border-white/15 text-muted hover:border-gold/60 hover:text-cream",
@@ -86,7 +86,7 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1700px] columns-1 gap-5 bg-ink px-6 py-16 sm:columns-2 md:px-[100px] lg:columns-3">
+      <section className="mx-auto max-w-[1700px] columns-1 gap-4 bg-ink px-5 py-12 sm:columns-2 sm:gap-5 sm:px-10 sm:py-16 md:px-16 lg:columns-3 lg:px-[100px]">
         {filtered.map((item, idx) => (
           <motion.button
             key={item.id}
@@ -158,7 +158,7 @@ export default function GalleryPage() {
               exit={{ scale: 0.94, opacity: 0 }}
               transition={{ duration: 0.35, ease: LUXURY_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="relative h-[78vh] w-full max-w-5xl border border-gold/30 bg-ink"
+              className="relative h-[65vh] w-full max-w-5xl border border-gold/30 bg-ink sm:h-[78vh]"
             >
               <Image
                 src={activeItem.src}

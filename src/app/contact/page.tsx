@@ -75,10 +75,10 @@ export default function ContactPage() {
         subtitle="Our concierge desk is at your service for suite reservations, private events, and tailored stays."
       />
 
-      <section className="bg-ink px-6 py-24 md:px-[150px]">
-        <div className="mx-auto grid max-w-[1500px] gap-16 md:grid-cols-2">
+      <section className="bg-ink px-5 py-16 sm:px-10 sm:py-20 md:px-16 lg:px-24 lg:py-24 xl:px-[150px]">
+        <div className="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
-            <h2 className="display text-4xl">
+            <h2 className="display text-3xl sm:text-4xl">
               Let&apos;s plan your <em className="text-gold">stay.</em>
             </h2>
             <p className="mt-6 max-w-md text-sm leading-8 text-muted">

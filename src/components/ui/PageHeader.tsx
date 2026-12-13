@@ -11,7 +11,7 @@ interface PageHeaderProps {
 
 export default function PageHeader({ label, title, subtitle }: PageHeaderProps) {
   return (
-    <section className="relative flex min-h-[380px] h-[52vh] items-end border-b border-white/10 bg-ink-2 px-6 pb-16 pt-28 md:px-[150px]">
+    <section className="relative flex h-[44vh] min-h-[300px] items-end border-b border-white/10 bg-ink-2 px-5 pb-12 pt-24 sm:h-[50vh] sm:min-h-[360px] sm:px-10 sm:pb-16 sm:pt-28 md:px-16 lg:px-24 xl:px-[150px]">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-ink" />
       <div className="relative mx-auto w-full max-w-[1500px]">
         <motion.p

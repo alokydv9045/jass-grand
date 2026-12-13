@@ -10,35 +10,39 @@ export default function About() {
   return (
     <section
       id="about"
-      className="scroll-mt-[88px] bg-ink px-6 py-28 md:px-[150px] md:py-40"
+      className="scroll-mt-[88px] bg-ink px-5 py-20 sm:px-10 sm:py-24 md:px-16 lg:px-24 lg:py-32 xl:px-[150px] xl:py-40"
     >
-      <div className="mx-auto grid max-w-[1500px] items-center gap-16 md:grid-cols-2 md:gap-24">
+      <div className="mx-auto grid max-w-[1500px] items-center gap-12 md:grid-cols-2 lg:gap-20 xl:gap-24">
         <motion.div
-          initial={{ clipPath: "inset(0 0 100% 0)" }}
-          whileInView={{ clipPath: "inset(0 0 0% 0)" }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1.4, ease: LUXURY_EASE }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.65, ease: LUXURY_EASE }}
           className="relative aspect-[3/3.4] overflow-hidden border border-white/10"
         >
           <motion.div
-            initial={{ scale: 1.25 }}
+            initial={{ scale: 1.08 }}
             whileInView={{ scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.8, ease: "easeOut" }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.9, ease: "easeOut" }}
             className="absolute inset-0"
           >
             <Image
               src="/reception/IMG_6440.JPG"
               alt="Hotel The Jass Grand illuminated JG crest and reception"
               fill
+              priority
+              loading="eager"
               sizes="(max-width: 768px) 100vw, 45vw"
               className="object-cover"
             />
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-          <div className="absolute bottom-8 left-8 border-l border-gold pl-5">
+          <div className="absolute bottom-5 left-5 border-l border-gold pl-4 sm:bottom-8 sm:left-8 sm:pl-5">
             <p className="label !text-[10px]">Jass Grand</p>
-            <p className="mt-1 font-serif text-3xl text-cream">Experience Elegance</p>
+            <p className="mt-1 font-serif text-2xl text-cream sm:text-3xl">
+              Experience Elegance
+            </p>
           </div>
         </motion.div>
 

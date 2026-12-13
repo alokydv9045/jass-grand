@@ -4,8 +4,8 @@ import { nav, siteConfig } from "@/lib/data";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-ink px-6 py-16 md:px-[150px]">
-      <div className="mx-auto flex max-w-[1500px] flex-col items-start justify-between gap-12 md:flex-row md:items-center">
+    <footer className="border-t border-white/10 bg-ink px-5 py-14 sm:px-10 sm:py-16 md:px-16 lg:px-24 xl:px-[150px]">
+      <div className="mx-auto flex max-w-[1500px] flex-col items-start justify-between gap-10 md:flex-row md:items-center md:gap-12">
         <div>
           <Link
             href="/"
@@ -17,18 +17,18 @@ export default function Footer() {
               alt={siteConfig.brandName}
               width={200}
               height={132}
-              className="h-24 w-auto object-contain"
+              className="h-20 w-auto object-contain sm:h-24"
             />
           </Link>
-          <p className="mt-4 text-xs uppercase tracking-[0.3em] text-muted">
+          <p className="mt-4 text-xs uppercase tracking-[0.26em] text-muted sm:tracking-[0.3em]">
             {siteConfig.brandName} · Bareilly
           </p>
-          <p className="mt-2 text-xs text-muted/70">
+          <p className="mt-2 text-xs leading-6 text-muted/70">
             {siteConfig.phone} / {siteConfig.secondaryPhone} · {siteConfig.email}
           </p>
         </div>
 
-        <nav aria-label="Footer navigation" className="flex flex-wrap gap-8">
+        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-3 sm:gap-8">
           {nav.map((item) => (
             <Link
               key={item.href}

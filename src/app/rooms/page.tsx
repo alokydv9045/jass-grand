@@ -18,7 +18,7 @@ export default function RoomsPage() {
         subtitle="Refined proportions, warm wood textures, and acoustic serenity."
       />
 
-      <section className="bg-ink px-6 py-24 md:px-[150px] md:py-32">
+      <section className="bg-ink px-5 py-16 sm:px-10 sm:py-24 md:px-16 lg:px-24 xl:px-[150px] xl:py-32">
         <div className="mx-auto max-w-[1500px] space-y-24">
           {rooms.map((room, index) => (
             <RoomShowcaseCard

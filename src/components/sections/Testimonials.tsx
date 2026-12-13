@@ -15,15 +15,15 @@ export default function Testimonials() {
     setIndex((prev) => (prev + delta + testimonials.length) % testimonials.length);
 
   return (
-    <section className="border-y border-white/10 bg-ink-2 px-6 py-28 md:px-[150px] md:py-36">
+    <section className="border-y border-white/10 bg-ink-2 px-5 py-20 sm:px-10 sm:py-28 md:px-16 lg:px-24 xl:px-[150px] xl:py-36">
       <div className="mx-auto max-w-[1100px] text-center">
         <SectionLabel>Guest Impressions</SectionLabel>
 
-        <div className="mt-10 flex justify-center text-gold/60">
+        <div className="mt-8 flex justify-center text-gold/60 sm:mt-10">
           <Quote size={28} strokeWidth={1.2} aria-hidden="true" />
         </div>
 
-        <div className="relative mt-8 min-h-[170px]">
+        <div className="relative mt-6 min-h-[210px] sm:mt-8 sm:min-h-[170px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}
@@ -32,7 +32,7 @@ export default function Testimonials() {
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.6, ease: LUXURY_EASE }}
             >
-              <blockquote className="font-serif text-[clamp(1.6rem,3vw,2.6rem)] font-light leading-relaxed text-cream">
+              <blockquote className="font-serif text-[clamp(1.35rem,3vw,2.6rem)] font-light leading-relaxed text-cream">
                 &ldquo;{current.quote}&rdquo;
               </blockquote>
               <p className="mt-8 text-[11px] uppercase tracking-[0.35em] text-gold">

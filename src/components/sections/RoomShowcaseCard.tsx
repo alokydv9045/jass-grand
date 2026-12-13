@@ -28,7 +28,7 @@ export default function RoomShowcaseCard({
   return (
     <Reveal
       delay={index * 0.08}
-      className="grid items-center gap-12 border border-white/10 bg-ink-2 p-6 md:p-12 lg:grid-cols-2 lg:gap-16"
+      className="grid items-center gap-8 border border-white/10 bg-ink-2 p-5 sm:gap-10 sm:p-8 md:p-12 lg:grid-cols-2 lg:gap-16"
     >
       <div className="space-y-4">
         <div className="relative aspect-[16/10] overflow-hidden border border-gold/30 bg-ink">
@@ -75,30 +75,9 @@ export default function RoomShowcaseCard({
         <h2 className="display mt-4 text-3xl md:text-5xl">{room.name}</h2>
         <p className="mt-6 text-sm leading-8 text-muted">{room.description}</p>
 
-        <div className="mt-8 grid grid-cols-3 gap-4 border-y border-white/10 py-5 text-xs">
-          <div>
-            <span className="block uppercase tracking-[0.2em] text-muted/70">
-              Area
-            </span>
-            <span className="mt-1 block text-cream">{room.size}</span>
-          </div>
-          <div>
-            <span className="block uppercase tracking-[0.2em] text-muted/70">
-              Guests
-            </span>
-            <span className="mt-1 block text-cream">{room.occupancy}</span>
-          </div>
-          <div>
-            <span className="block uppercase tracking-[0.2em] text-muted/70">
-              Starting From
-            </span>
-            <span className="mt-1 block text-gold">
-              {room.ratePerNight} / night
-            </span>
-          </div>
-        </div>
+        <div className="my-8 h-px bg-white/10" />
 
-        <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {room.highlights.map((highlight) => (
             <li
               key={highlight}
@@ -110,15 +89,16 @@ export default function RoomShowcaseCard({
           ))}
         </ul>
 
-        <div className="mt-10 flex flex-wrap gap-4">
+        <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
           <GoldButton
             href={`/contact?suite=${encodeURIComponent(room.name)}`}
             variant="solid"
             icon
+            className="w-full sm:w-auto"
           >
             Request Reservation
           </GoldButton>
-          <GoldButton href={whatsappHref} external>
+          <GoldButton href={whatsappHref} external className="w-full sm:w-auto">
             WhatsApp Concierge
           </GoldButton>
         </div>

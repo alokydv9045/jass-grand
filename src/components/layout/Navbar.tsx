@@ -77,10 +77,10 @@ export default function Navbar() {
         "fixed inset-x-0 top-0 z-50 border-b transition-all duration-500",
         scrolled
           ? "border-gold/20 bg-ink/90 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-lg"
-          : "border-white/10 bg-gradient-to-b from-black/75 via-black/35 to-transparent",
+          : "border-transparent bg-gradient-to-b from-black/75 via-black/35 to-transparent",
       )}
     >
-      <div className="mx-auto flex h-[88px] max-w-[1500px] items-center justify-between px-6 md:px-14">
+      <div className="mx-auto flex h-[76px] max-w-[1500px] items-center justify-between px-4 sm:h-[88px] sm:px-6 md:px-10 lg:px-14">
         <Link
           href="/"
           aria-label={`${siteConfig.brandName} Home`}
@@ -92,7 +92,7 @@ export default function Navbar() {
             width={132}
             height={87}
             priority
-            className="h-14 w-auto object-contain"
+            className="h-11 w-auto object-contain sm:h-14"
           />
         </Link>
 
