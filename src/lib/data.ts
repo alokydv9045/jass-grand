@@ -68,7 +68,7 @@ export const siteConfig = {
   brandName: "Hotel The Jass Grand",
   logo: "/logo/logo-transparent.png",
   city: "Bareilly, Uttar Pradesh, India",
-  address: "Civil Lines, Bareilly, Uttar Pradesh 243001, India",
+  address: "Near Sai Hospital, Stadium Road, Bareilly, Uttar Pradesh 243001, India",
   phone: process.env.NEXT_PUBLIC_HOTEL_PHONE ?? "+91 98370 53838",
   secondaryPhone: "+91 98370 53939",
   email: process.env.NEXT_PUBLIC_HOTEL_EMAIL ?? "reservations@jassgrand.com",
@@ -76,9 +76,9 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://jassgrand.com",
   mapEmbed:
     process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED ||
-    "https://www.google.com/maps?q=Hotel+The+Jass+Grand+Bareilly+Uttar+Pradesh&output=embed",
+    "https://www.google.com/maps?q=Hotel+The+Jass+Grand+Near+Sai+Hospital+Stadium+Road+Bareilly&output=embed",
   directions:
-    "https://www.google.com/maps/search/?api=1&query=Hotel+The+Jass+Grand+Bareilly",
+    "https://www.google.com/maps/search/?api=1&query=Hotel+The+Jass+Grand+Near+Sai+Hospital+Stadium+Road+Bareilly",
 } as const;
 
 export const nav: NavItem[] = [
@@ -285,6 +285,14 @@ export const gallery: GalleryItem[] = [
     category: "Rooms",
     aspect: "landscape",
   },
+  {
+    id: "reception-lobby-temp",
+    src: "/temp/lobby.PNG",
+    alt: "Hotel The Jass Grand main lobby lounge",
+    title: "The Grand Lobby",
+    category: "Reception",
+    aspect: "landscape",
+  },
 ];
 
 export const featuredGallery: GalleryItem[] = [
@@ -303,6 +311,14 @@ export const featuredGallery: GalleryItem[] = [
     title: "Hotel Front",
     category: "Front",
     aspect: "portrait",
+  },
+  {
+    id: "temp-lobby",
+    src: "/temp/lobby.PNG",
+    alt: "Hotel The Jass Grand main lobby",
+    title: "The Grand Lobby",
+    category: "Reception",
+    aspect: "landscape",
   },
   {
     id: "temp-entry-gate",
@@ -332,7 +348,7 @@ export const featuredGallery: GalleryItem[] = [
     id: "temp-room",
     src: "/temp/room.JPEG",
     alt: "Hotel The Jass Grand luxury guest room",
-    title: "Signature Room",
+    title: "Rooms",
     category: "Rooms",
     aspect: "landscape",
   },
