@@ -89,7 +89,21 @@ export default function ContactPage() {
             <ul className="mt-12 space-y-6 text-sm text-muted">
               <li className="flex items-center gap-4">
                 <Phone className="text-gold" size={18} aria-hidden="true" />
-                <span>{siteConfig.phone}</span>
+                <div className="flex flex-wrap gap-x-3 gap-y-1">
+                  <a
+                    href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
+                    className="transition-colors hover:text-gold"
+                  >
+                    {siteConfig.phone}
+                  </a>
+                  <span className="text-white/25">/</span>
+                  <a
+                    href={`tel:${siteConfig.secondaryPhone.replace(/\s+/g, "")}`}
+                    className="transition-colors hover:text-gold"
+                  >
+                    {siteConfig.secondaryPhone}
+                  </a>
+                </div>
               </li>
               <li className="flex items-center gap-4">
                 <Mail className="text-gold" size={18} aria-hidden="true" />

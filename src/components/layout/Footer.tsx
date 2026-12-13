@@ -24,7 +24,7 @@ export default function Footer() {
             {siteConfig.brandName} · Bareilly
           </p>
           <p className="mt-2 text-xs text-muted/70">
-            {siteConfig.phone} · {siteConfig.email}
+            {siteConfig.phone} / {siteConfig.secondaryPhone} · {siteConfig.email}
           </p>
         </div>
 

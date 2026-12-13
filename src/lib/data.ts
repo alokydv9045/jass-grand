@@ -69,9 +69,10 @@ export const siteConfig = {
   logo: "/logo/logo-transparent.png",
   city: "Bareilly, Uttar Pradesh, India",
   address: "Civil Lines, Bareilly, Uttar Pradesh 243001, India",
-  phone: process.env.NEXT_PUBLIC_HOTEL_PHONE ?? "+91 581 255 0100",
+  phone: process.env.NEXT_PUBLIC_HOTEL_PHONE ?? "+91 98370 53838",
+  secondaryPhone: "+91 98370 53939",
   email: process.env.NEXT_PUBLIC_HOTEL_EMAIL ?? "reservations@jassgrand.com",
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "915812550100",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919837053838",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://jassgrand.com",
   mapEmbed:
     process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED ||
@@ -280,12 +281,54 @@ export const gallery: GalleryItem[] = [
 ];
 
 export const featuredGallery: GalleryItem[] = [
-  gallery[0],  // Grand Facade (/front/IMG_6431.JPG)
-  gallery[6],  // The Grand Lobby (/reception/IMG_6449.JPG)
-  gallery[9],  // Deluxe King Room (/rooms/IMG_6458.JPG)
-  gallery[7],  // Guest Foyer (/reception/IMG_6451.JPG)
-  gallery[10], // Suite Living Corner (/rooms/IMG_6466.JPG)
-  gallery[2],  // Arrival Portico (/front/IMG_6434.JPG)
+  {
+    id: "temp-6431",
+    src: "/temp/IMG_6431.JPG",
+    alt: "Hotel The Jass Grand grand exterior facade",
+    title: "Grand Facade",
+    category: "Front",
+    aspect: "landscape",
+  },
+  {
+    id: "temp-6451",
+    src: "/temp/IMG_6451.JPG",
+    alt: "Reception foyer and guest check-in counter",
+    title: "Guest Foyer & Reception",
+    category: "Reception",
+    aspect: "landscape",
+  },
+  {
+    id: "temp-6466",
+    src: "/temp/IMG_6466.JPG",
+    alt: "Executive Suite seating and wardrobe detailing",
+    title: "Executive Suite",
+    category: "Rooms",
+    aspect: "landscape",
+  },
+  {
+    id: "temp-6434",
+    src: "/temp/IMG_6434.JPG",
+    alt: "Hotel The Jass Grand wide front elevation",
+    title: "Arrival Portico",
+    category: "Front",
+    aspect: "landscape",
+  },
+  {
+    id: "temp-6474",
+    src: "/temp/IMG_6474.JPG",
+    alt: "Presidential Suite bedroom with plush linens",
+    title: "The Jass Presidential",
+    category: "Rooms",
+    aspect: "landscape",
+  },
+  {
+    id: "temp-6428",
+    src: "/temp/IMG_6428.JPG",
+    alt: "Architectural facade and illuminated signage at Jass Grand",
+    title: "The Jass Grand Crest",
+    category: "Front",
+    aspect: "portrait",
+  },
 ];
 
 export const amenities: AmenityItem[] = [
