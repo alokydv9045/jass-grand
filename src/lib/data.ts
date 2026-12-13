@@ -83,7 +83,6 @@ export const siteConfig = {
 
 export const nav: NavItem[] = [
   { label: "About", href: "/about" },
-  { label: "Rooms", href: "/rooms" },
   { label: "Amenities", href: "/amenities" },
   { label: "Gallery", href: "/gallery" },
   { label: "Location", href: "/location" },

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { siteConfig } from "@/lib/data";
@@ -38,21 +37,20 @@ export default function Preloader() {
           className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-ink px-6"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: LUXURY_EASE }}
             className="flex flex-col items-center text-center"
           >
-            <Image
-              src={siteConfig.logo}
-              alt={siteConfig.brandName}
-              width={200}
-              height={132}
-              priority
-              className="h-24 w-auto object-contain sm:h-28"
-            />
+            <p className="text-[10px] font-medium uppercase tracking-[0.5em] text-gold/80">
+              Hotel &amp; Banquet
+            </p>
 
-            <div className="mt-8 h-px w-44 overflow-hidden bg-white/15">
+            <h2 className="mt-4 font-serif text-[clamp(2rem,5vw,3.5rem)] font-light uppercase tracking-[0.18em] text-cream">
+              The <span className="text-gold">Jass Grand</span>
+            </h2>
+
+            <div className="mt-8 h-px w-48 overflow-hidden bg-white/15">
               <motion.div
                 initial={{ x: "-100%" }}
                 animate={{ x: "0%" }}
@@ -65,7 +63,7 @@ export default function Preloader() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2, duration: 0.5 }}
-              className="mt-4 text-[10px] font-medium uppercase tracking-[0.45em] text-gold/85"
+              className="mt-4 text-[10px] font-medium uppercase tracking-[0.45em] text-muted"
             >
               Bareilly · Timeless Luxury
             </motion.p>
